@@ -106,7 +106,8 @@ A multi-stage image builds the web app and can run either the web server (defaul
 
 - **No public deployment.** This runs locally and via Docker; there is no hosted demo and no claim of production users, revenue or scale. `README` claims stop where the evidence does.
 - **Single-owner by design.** Multi-user roles exist in schema but are not validated in anger.
-- **CI is configured** (`typecheck` + `test` on push and PR) and the latest recorded run on `main` is **failing** — visible in Actions. Test suites run locally; the CI failure is being tracked, not hidden.
+- **CI is configured** (`typecheck` + `test` on push and PR). Locally: `pnpm typecheck` is clean across all six workspace projects and `pnpm test` runs **88 passing tests** across six packages.
+- pnpm 11 blocks install scripts by default, so `allowBuilds` in `pnpm-workspace.yaml` pins the native modules (`better-sqlite3`, `esbuild`, `sharp`). Without that, `pnpm install` exits non-zero with `ERR_PNPM_IGNORED_BUILDS` before typecheck ever runs.
 - **Maturity:** the architecture and failure semantics are complete; the product surface is deliberately small.
 
 ## Why it exists

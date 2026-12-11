@@ -2,10 +2,11 @@ packages:
   - "apps/*"
   - "packages/*"
 
-onlyBuiltDependencies:
-  - esbuild
-  - sharp
+# Native modules that must run their install scripts.
+# better-sqlite3 builds a native binding; esbuild and sharp fetch platform binaries.
+# pnpm 11 blocks install scripts by default and exits non-zero with
+# ERR_PNPM_IGNORED_BUILDS, which fails CI before typecheck ever runs.
 allowBuilds:
-  better-sqlite3: set this to true or false
-  esbuild: set this to true or false
-  sharp: set this to true or false
+  better-sqlite3: true
+  esbuild: true
+  sharp: true
